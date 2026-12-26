@@ -4,7 +4,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { I18n } from "../i18n";
 import type { KcContext } from "../KcContext";
 
-export default function Error(
+export default function ErrorPage(
 	props: PageProps<Extract<KcContext, { pageId: "error.ftl" }>, I18n>,
 ) {
 	const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -23,7 +23,9 @@ export default function Error(
 			headerNode={msg("errorTitle")}
 		>
 			<p className="text-[14.5px] text-[#5C6678]">
-				<span dangerouslySetInnerHTML={{ __html: kcSanitize(message.summary) }} />
+				<span
+					dangerouslySetInnerHTML={{ __html: kcSanitize(message.summary) }}
+				/>
 			</p>
 
 			<ScoutButton
