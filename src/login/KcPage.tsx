@@ -16,7 +16,7 @@ const UserProfileFormFields = lazy(
 	() => import("keycloakify/login/UserProfileFormFields"),
 );
 const Login = lazy(() => import("./pages/Login"));
-const Error = lazy(() => import("./pages/Error"));
+const ErrorPage = lazy(() => import("./pages/Error"));
 const LogoutConfirm = lazy(() => import("./pages/LogoutConfirm"));
 
 export default function KcPage(props: { kcContext: KcContext }) {
@@ -38,7 +38,7 @@ export default function KcPage(props: { kcContext: KcContext }) {
 						);
 					case "error.ftl":
 						return (
-							<Error
+							<ErrorPage
 								{...{ kcContext, i18n, classes }}
 								Template={Template}
 								doUseDefaultCss={false}

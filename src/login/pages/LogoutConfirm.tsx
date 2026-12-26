@@ -20,7 +20,9 @@ export default function LogoutConfirm(
 			classes={classes}
 			headerNode={msg("logoutConfirmTitle")}
 		>
-			<p className="text-[14.5px] text-[#5C6678]">{msg("logoutConfirmHeader")}</p>
+			<p className="text-[14.5px] text-[#5C6678]">
+				{msg("logoutConfirmHeader")}
+			</p>
 
 			<form action={url.logoutConfirmAction} method="POST">
 				<input type="hidden" name="session_code" value={logoutConfirm.code} />
