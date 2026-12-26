@@ -1,0 +1,51 @@
+name: PR Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+
+      # keycloakify build runs Maven
+      - name: Set up JDK 21
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Typecheck and build
+        run: pnpm run build
+
+      - name: Build Storybook
+        run: pnpm exec storybook build
+
+      - name: Build Keycloak theme
+        run: pnpm exec keycloakify build
+
+      - name: Upload theme jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-jar
+          path: dist_keycloak/*.jar
+          if-no-files-found: error
