@@ -6,15 +6,32 @@ on:
     branches:
       - main
 
+permissions: {}
+
 jobs:
   automerge:
+    permissions:
+      contents: write        # merge
+      pull-requests: write   # enable auto-merge
     if: ${{ github.event.label.name == format('autorelease{0} snapshot', ':') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
       - name: Enable Pull Request Automerge
         run: |
-          gh pr merge ${{ github.event.pull_request.number }} --squash --auto
+          # Without required status checks --auto merges at once, so skip it then.
+          required=$({ gh api "repos/$GH_REPO/branches/main" \
+                         --jq '.protection.required_status_checks | (.checks[]?.context, .contexts[]?)'
+                       gh api "repos/$GH_REPO/rules/branches/main" \
+                         --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context'
+                     } | sort -u)
+          if [ -z "$required" ]; then
+            echo "::warning::main has no required status checks, so auto-merge would merge PR $PR at once. Not enabled."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --auto
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
