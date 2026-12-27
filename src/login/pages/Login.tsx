@@ -9,6 +9,7 @@ import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { useState } from "react";
+import { BackLink } from "../components/PageHeading";
 import type { I18n } from "../i18n";
 import type { KcContext } from "../KcContext";
 
@@ -52,7 +53,12 @@ export default function Login(
 			displayMessage={!hasError}
 			headerNode={
 				<>
-					<h1 className="text-[27px] font-bold tracking-[-0.01em] leading-[1.1] text-[#28354C] m-0">
+					{kcContext.addAccountBackUrl && (
+						<BackLink href={kcContext.addAccountBackUrl}>
+							{msg("scoutid.login.back")}
+						</BackLink>
+					)}
+					<h1 className="text-[24px] sm:text-[27px] font-bold tracking-[-0.01em] leading-[1.1] text-[#28354C] m-0">
 						{msg("loginAccountTitle")}
 					</h1>
 					<p className="text-[15px] text-[#5C6678] mb-0">
@@ -151,21 +157,24 @@ export default function Login(
 						/>
 					</ScoutField>
 
-					<div id="kc-form-options" className="flex items-center">
-						{realm.rememberMe && !usernameHidden && (
-							<ScoutCheckbox
-								name="rememberMe"
-								label={msgStr("rememberMe")}
-								checked={!!login.rememberMe}
-							/>
-						)}
+					<div id="kc-form-options" className="flex flex-col gap-1">
+						<div className="flex items-center">
+							{realm.rememberMe && !usernameHidden && (
+								<ScoutCheckbox
+									name="rememberMe"
+									label={msgStr("rememberMe")}
+									checked={!!login.rememberMe}
+								/>
+							)}
 
-						<a
-							href="https://www.scoutnet.se/request_password"
-							className="ml-auto text-blue-700 text-[14.5px] font-semibold no-underline hover:underline whitespace-nowrap"
-						>
-							{msg("doForgotPassword")}
-						</a>
+							<a
+								href="https://www.scoutnet.se/request_password"
+								className="ml-auto text-blue-700 text-[14.5px] font-semibold no-underline hover:underline whitespace-nowrap"
+							>
+								{msg("doForgotPassword")}
+							</a>
+						</div>
+						{/* scoutid.login.rememberMeHelp is kept for an accessible hint next to the checkbox (to be designed) */}
 					</div>
 
 					<input
