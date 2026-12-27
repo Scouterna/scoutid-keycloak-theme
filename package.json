@@ -12,7 +12,8 @@
 		"build": "tsc && vite build",
 		"build-keycloak-theme": "npm run build && keycloakify build",
 		"storybook": "storybook dev -p 5765 --no-open",
-		"lint": "biome check",
+		"lint": "biome check && npm run check-messages",
+		"check-messages": "node scripts/check-messages.mjs",
 		"format": "biome check --write"
 	},
 	"license": "MIT",
