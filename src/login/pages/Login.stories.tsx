@@ -54,6 +54,17 @@ export const WithoutRegistration: Story = {
 	),
 };
 
+/** "Remember me" ticked, as when a remembered account that has signed out is chosen. The text below explains it. */
+export const WithRememberMeChecked: Story = {
+	render: () => (
+		<KcPageStory
+			kcContext={{
+				login: { username: "9100001", rememberMe: "on" },
+			}}
+		/>
+	),
+};
+
 export const WithoutRememberMe: Story = {
 	render: () => (
 		<KcPageStory
@@ -379,4 +390,9 @@ export const WithAuthPassKey: Story = {
 			}}
 		/>
 	),
+};
+
+/** Opened from "Lägg till konto": shows the back link. */
+export const AddAccountWithBackLink: Story = {
+	render: () => <KcPageStory kcContext={{ addAccountBackUrl: "#chooser" }} />,
 };

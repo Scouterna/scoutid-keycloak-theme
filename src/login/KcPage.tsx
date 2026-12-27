@@ -18,6 +18,9 @@ const UserProfileFormFields = lazy(
 const Login = lazy(() => import("./pages/Login"));
 const ErrorPage = lazy(() => import("./pages/Error"));
 const LogoutConfirm = lazy(() => import("./pages/LogoutConfirm"));
+const AccountChooser = lazy(() => import("./pages/AccountChooser"));
+const SignedOut = lazy(() => import("./pages/SignedOut"));
+const LoginOauthGrant = lazy(() => import("./pages/LoginOauthGrant"));
 
 export default function KcPage(props: { kcContext: KcContext }) {
 	const { kcContext } = props;
@@ -47,6 +50,30 @@ export default function KcPage(props: { kcContext: KcContext }) {
 					case "logout-confirm.ftl":
 						return (
 							<LogoutConfirm
+								{...{ kcContext, i18n, classes }}
+								Template={Template}
+								doUseDefaultCss={false}
+							/>
+						);
+					case "account-chooser.ftl":
+						return (
+							<AccountChooser
+								{...{ kcContext, i18n, classes }}
+								Template={Template}
+								doUseDefaultCss={false}
+							/>
+						);
+					case "signed-out.ftl":
+						return (
+							<SignedOut
+								{...{ kcContext, i18n, classes }}
+								Template={Template}
+								doUseDefaultCss={false}
+							/>
+						);
+					case "login-oauth-grant.ftl":
+						return (
+							<LoginOauthGrant
 								{...{ kcContext, i18n, classes }}
 								Template={Template}
 								doUseDefaultCss={false}

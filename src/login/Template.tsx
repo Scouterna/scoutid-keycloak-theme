@@ -45,14 +45,14 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
 	return (
 		<div
-			className="flex min-h-screen flex-col items-center justify-center gap-6 py-12 bg-cover bg-top bg-[#EEF1F5] px-4"
+			className="flex min-h-screen flex-col items-center justify-center gap-4 py-6 sm:gap-5 sm:py-10 bg-cover bg-top bg-[#EEF1F5] px-4"
 			style={{ backgroundImage: `url(${background})` }}
 		>
 			<header>
 				<img src={scoutidLogo} alt="ScoutID" className="h-11.5" />
 			</header>
 
-			<div className="w-full max-w-110 flex flex-col gap-4.5 bg-white rounded-[14px] border border-[#E7EAF0] shadow-card pt-9 px-10 pb-8">
+			<div className="w-full max-w-110 flex flex-col gap-3.5 bg-white rounded-[14px] border border-[#E7EAF0] shadow-card px-5 pt-6 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
 				{/* Language switcher — only when realm has multiple languages */}
 				{/* {enabledLanguages.length > 1 && (
 					<nav id="kc-locale" aria-label={msgStr("languages")}>
@@ -102,7 +102,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 						</a>
 					</div>
 				) : (
-					headerNode
+					<div className="flex flex-col gap-1.5">{headerNode}</div>
 				)}
 
 				{/* Global Keycloak message (session expired, account locked, etc.) */}
@@ -122,32 +122,34 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
 				{children}
 
-				{/* "Try another way" — shown when user has alternative auth methods */}
-				{auth?.showTryAnotherWayLink && (
-					<form
-						id="kc-select-try-another-way-form"
-						action={url.loginAction}
-						method="post"
-					>
-						<input type="hidden" name="tryAnotherWay" value="on" />
-						{/* biome-ignore lint/a11y/useValidAnchor: Keycloak pattern requires form submit via anchor */}
-						<a
-							href="#"
-							id="try-another-way"
-							className="text-blue-700 text-[13.5px] font-semibold no-underline hover:underline"
-							onClick={(e) => {
-								e.preventDefault();
-								(
-									document.getElementById(
-										"kc-select-try-another-way-form",
-									) as HTMLFormElement
-								).submit();
-							}}
+				{/* "Try another way" — shown when user has alternative auth methods.
+				    Not on the account chooser: its flow alternatives are not login methods to pick from. */}
+				{auth?.showTryAnotherWayLink &&
+					kcContext.pageId !== "account-chooser.ftl" && (
+						<form
+							id="kc-select-try-another-way-form"
+							action={url.loginAction}
+							method="post"
 						>
-							{msg("doTryAnotherWay")}
-						</a>
-					</form>
-				)}
+							<input type="hidden" name="tryAnotherWay" value="on" />
+							{/* biome-ignore lint/a11y/useValidAnchor: Keycloak pattern requires form submit via anchor */}
+							<a
+								href="#"
+								id="try-another-way"
+								className="text-blue-700 text-[13.5px] font-semibold no-underline hover:underline"
+								onClick={(e) => {
+									e.preventDefault();
+									(
+										document.getElementById(
+											"kc-select-try-another-way-form",
+										) as HTMLFormElement
+									).submit();
+								}}
+							>
+								{msg("doTryAnotherWay")}
+							</a>
+						</form>
+					)}
 
 				{socialProvidersNode}
 

@@ -7,6 +7,7 @@ import type {
 	KcContextExtensionPerPage,
 } from "./KcContext";
 import KcPage from "./KcPage";
+import { accounts } from "./multiAccountFixtures";
 
 const kcContextExtension: KcContextExtension = {
 	themeName: themeNames[0],
@@ -14,7 +15,17 @@ const kcContextExtension: KcContextExtension = {
 		...kcEnvDefaults,
 	},
 };
-const kcContextExtensionPerPage: KcContextExtensionPerPage = {};
+const kcContextExtensionPerPage: KcContextExtensionPerPage = {
+	"login.ftl": {},
+	"account-chooser.ftl": {
+		serviceName: "Familjeportalen",
+		removeMode: false,
+		accounts: [accounts.foralderA, accounts.foralderB],
+	},
+	"signed-out.ftl": {},
+	"logout-confirm.ftl": {},
+	"login-oauth-grant.ftl": {},
+};
 
 export const { getKcContextMock } = createGetKcContextMock({
 	kcContextExtension,

@@ -1,5 +1,6 @@
 import { ScoutButton } from "@scouterna/ui-react";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
+import { ActionButton } from "../components/ActionButton";
 import type { I18n } from "../i18n";
 import type { KcContext } from "../KcContext";
 
@@ -8,7 +9,7 @@ export default function LogoutConfirm(
 ) {
 	const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
 
-	const { url, client, logoutConfirm } = kcContext;
+	const { url, client, logoutConfirm, scoutidLogoutAll } = kcContext;
 
 	const { msg } = i18n;
 
@@ -36,6 +37,22 @@ export default function LogoutConfirm(
 					{msg("doLogout")}
 				</ScoutButton>
 			</form>
+
+			{scoutidLogoutAll && (
+				<form
+					action={scoutidLogoutAll.action}
+					method="post"
+					className="flex justify-center"
+				>
+					<input type="hidden" name="token" value={scoutidLogoutAll.token} />
+					{client?.clientId && (
+						<input type="hidden" name="client_id" value={client.clientId} />
+					)}
+					<ActionButton variant="danger" size="small">
+						{msg("scoutid.logoutAll")}
+					</ActionButton>
+				</form>
+			)}
 
 			{!logoutConfirm.skipLink && !!client?.baseUrl && (
 				<a
