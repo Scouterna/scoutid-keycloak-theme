@@ -47,5 +47,18 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: theme-jar
-          path: dist_keycloak/*.jar
+          # The jar the ScoutID image uses; the e2e job takes the one jar of this artifact.
+          path: dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar
           if-no-files-found: error
+
+  # End-to-end test: the real ScoutID image with this PR's theme jar built in, Postgres, a mock
+  # Scoutnet and a fake BankID. The suite and this reusable workflow live in Scouterna/scoutid-keycloak.
+  # NOTE: this job fails until that workflow (e2e.yml, branch feat/e2e-foundation) is on its main
+  # branch; merge that first (see docs/test-and-release-plan.md there, "Merge order").
+  e2e:
+    needs: build
+    permissions:
+      contents: read
+    uses: Scouterna/scoutid-keycloak/.github/workflows/e2e.yml@main
+    with:
+      theme-jar-artifact: theme-jar
