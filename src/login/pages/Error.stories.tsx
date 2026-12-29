@@ -29,3 +29,19 @@ export const AlreadyLoggedInAsAnotherUser: Story = {
 		/>
 	),
 };
+
+export const CookieNotFoundWithService: Story = {
+	render: () => (
+		<KcPageStory
+			kcContext={{
+				message: {
+					type: "error",
+					summary:
+						"Cookie för att börja om inloggningen hittades inte. Den kan vara utgången, borttagen eller så är cookies avslaget i din webbläsare.",
+				},
+				client: { clientId: "demo", baseUrl: "https://example.org/" },
+				skipLink: false,
+			}}
+		/>
+	),
+};
