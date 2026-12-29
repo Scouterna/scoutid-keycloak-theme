@@ -13,6 +13,10 @@ export default function ErrorPage(
 
 	const { msg } = i18n;
 
+	// Back to the service when Keycloak knows its address: it always works, unlike restarting the
+	// login, which needs a restart cookie that may have expired or been removed.
+	const back = !skipLink && client?.baseUrl ? client : undefined;
+
 	return (
 		<Template
 			kcContext={kcContext}
@@ -28,23 +32,36 @@ export default function ErrorPage(
 				/>
 			</p>
 
-			<ScoutButton
-				type="link"
-				href={url.loginRestartFlowUrl}
-				variant="primary"
-				size="large"
-				style={{ display: "block", width: "100%" }}
-			>
-				{msg("scoutid.error.restart")}
-			</ScoutButton>
-
-			{!skipLink && !!client?.baseUrl && (
-				<a
-					href={client.baseUrl}
-					className="text-blue-700 text-[13.5px] no-underline hover:underline text-center block"
+			{back ? (
+				<>
+					<ScoutButton
+						type="link"
+						href={client.baseUrl}
+						variant="primary"
+						size="large"
+						style={{ display: "block", width: "100%" }}
+					>
+						{msg("scoutid.error.back")}
+					</ScoutButton>
+					<a
+						href={url.loginRestartFlowUrl}
+						className="text-blue-700 text-[13.5px] no-underline hover:underline text-center block"
+					>
+						{msg("scoutid.error.restart")}
+					</a>
+				</>
+			) : (
+				// Without the service's address the only way on is a fresh start of the login. It
+				// needs the login's restart cookie, so it fails again once that cookie is gone.
+				<ScoutButton
+					type="link"
+					href={url.loginRestartFlowUrl}
+					variant="primary"
+					size="large"
+					style={{ display: "block", width: "100%" }}
 				>
-					{msg("backToApplication")}
-				</a>
+					{msg("scoutid.error.restart")}
+				</ScoutButton>
 			)}
 		</Template>
 	);
