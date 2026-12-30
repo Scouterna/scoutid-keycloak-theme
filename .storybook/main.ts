@@ -8,5 +8,8 @@ const config: StorybookConfig = {
 		options: {},
 	},
 	staticDirs: ["../public"],
+	// Storybook copies public/ through staticDirs. Turn off Vite's own copy of the
+	// same folder: both write into storybook-static at once and can fail with EEXIST.
+	viteFinal: (config) => ({ ...config, publicDir: false }),
 };
 export default config;
