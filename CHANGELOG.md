@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/Scouterna/scoutid-keycloak-theme/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+
+### Features
+
+* **login:** account chooser and ScoutID consent pages for several accounts ([4409b3e](https://github.com/Scouterna/scoutid-keycloak-theme/commit/4409b3ec65eab87b9adf546622580af5ee4b0f69))
+
+
+### Bug Fixes
+
+* copy public/ once in the Storybook build ([bade459](https://github.com/Scouterna/scoutid-keycloak-theme/commit/bade45981198577a8f2d805170d1217d1c48f0f3))
+* **error:** offer the way back to the service; restarting the login is not signing out ([707e8d3](https://github.com/Scouterna/scoutid-keycloak-theme/commit/707e8d3433272f059294f790f903e4c574a5e283))
+* resolve biome errors (Error shadowing, formatting) ([0a24c88](https://github.com/Scouterna/scoutid-keycloak-theme/commit/0a24c88870e8ba944ba196dfc51a706ca967b75e))
+
 ## [1.0.0](https://github.com/Scouterna/scoutid-keycloak-theme/compare/v0.4.2...v1.0.0) (2026-10-23)
 
 
